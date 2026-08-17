@@ -39,7 +39,10 @@ Then use these references:
 4. [Operations guide](docs/OPERATIONS.md) — monitoring, incidents and recovery.
 5. [ADR 0001](docs/adr/0001-reviewer-first-vertical-slice.md) — why the slice is narrow.
 6. [Event walkthrough](docs/EVENT_WALKTHROUGH.md) — replay a signed delivery and trace every state change.
-7. [Interview guide](docs/INTERVIEW_GUIDE.md) — explain and demonstrate the engineering clearly.
+7. [Three-minute demo](docs/THREE_MINUTE_DEMO.md) — a recording-ready walkthrough with exact claims.
+8. [Interview guide](docs/INTERVIEW_GUIDE.md) — deeper questions, trade-offs and failure semantics.
+9. [Local D1 benchmark](docs/benchmarks/2026-08-17-local-d1.md) — reproducible ingestion, correlation and replay measurements.
+10. [Changelog](CHANGELOG.md) — material project changes and release boundaries.
 
 ## Repository map
 
@@ -67,6 +70,7 @@ db/
   evidence-repository.ts           idempotent assembly and read model
 examples/change-evidence-demo-payments-api public-repo-ready evidence producer
 scripts/replay-github-fixture.mjs   local signed-event harness
+scripts/benchmark-evidence-engine.ts reproducible local D1 pipeline benchmark
 tests/                             policy, security, adapter and integrity tests
 docs/                              engineering and product reasoning
 ```
@@ -90,11 +94,17 @@ docs/                              engineering and product reasoning
 npm run lint
 npm run test:unit
 npm test
+npm run benchmark
 ```
 
 `npm test` runs policy, adapter and Miniflare-backed D1 integration tests, builds
 the Cloudflare Worker artifact and checks the server-rendered product output.
 `npm run db:generate` creates the D1 migration after schema changes.
+
+The benchmark uses an in-process Miniflare D1 database. It measures this bounded
+local harness, not Cloudflare production latency, concurrency or capacity. See
+the [benchmark report](docs/benchmarks/2026-08-17-local-d1.md) for the protocol,
+results and interpretation limits.
 
 ## Runtime configuration
 
