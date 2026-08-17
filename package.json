@@ -15,7 +15,8 @@
     "validate:artifact": "bash scripts/validate-artifact.sh",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
-    "demo:replay": "node scripts/replay-github-fixture.mjs"
+    "demo:replay": "node scripts/replay-github-fixture.mjs",
+    "benchmark": "node --experimental-strip-types scripts/benchmark-evidence-engine.ts"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
