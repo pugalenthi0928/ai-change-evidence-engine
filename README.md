@@ -9,6 +9,8 @@ The product has two deliberately separated views: a complete representative
 teaching case and a live source-linked path assembled from verified GitHub
 deliveries. Neither is a customer control decision.
 
+**[Open the live system](https://ai-change-evidence-engine.pugalenthi2000.chatgpt.site) · [Read the portfolio case study](https://pugalenthimagendran.com/projects/ai-change-evidence-engine) · [Use the three-minute demo](docs/THREE_MINUTE_DEMO.md) · [Inspect the threat model](docs/threat-model.md)**
+
 ## The central engineering idea
 
 **A source event becomes a verified fact, then a normalised evidence record,
