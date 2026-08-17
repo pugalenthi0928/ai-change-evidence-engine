@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1786943822975,
+      "tag": "0000_ordinary_kingpin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1786947450700,
+      "tag": "0001_grey_red_hulk",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1786949160492,
+      "tag": "0002_complete_blob",
+      "breakpoints": true
+    }
+  ]
+}

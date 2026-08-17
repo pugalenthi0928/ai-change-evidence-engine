@@ -1,0 +1,24 @@
+name: Build artifact provenance
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tar --exclude=.git --exclude=locarde-demo-payments-api.tgz -czf locarde-demo-payments-api.tgz .
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: locarde-demo-payments-api.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locarde-demo-payments-api
+          path: locarde-demo-payments-api.tgz
